@@ -1,5 +1,3 @@
-# Commands
-
 ## Account Management
 
 Below is a list of account management related commands.
