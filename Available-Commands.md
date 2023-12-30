@@ -1,8 +1,8 @@
-## Account Management
+# Account Management
 
 Below is a list of account management related commands.
 
-### Account Registration
+## Account Registration
 
 Following the draft [Account Registration IRCv3 specification](https://ircv3.net/specs/extensions/account-registration), you can register an account using `/REGISTER` with the following syntax:
 
@@ -16,7 +16,7 @@ Example:
 /REGISTER Valware valerie@valware.co.uk FantasticPasswordWhichDefinitelyNobodyWillEverGuessLmao
 ```
 
-### Logging In and Out
+## Logging In and Out
 
 For logging in, you have two options.
 
@@ -37,7 +37,7 @@ Example:
 
 You can logout easily just by using the `/LOGOUT` command.
 
-### Automatic Join (Ajoin)
+## Automatic Join (Ajoin)
 
 `/AJOIN`: This is your own personal list of channels which you will be automatically joined to when you connect if you logged in, but will also be triggered if you login after you connected. Note: You must actually be in the channel you want to add to your auto-join list.
 
@@ -55,7 +55,7 @@ Examples:
 /AJOIN list
 ```
 
-### Certificate Fingerprint
+## Certificate Fingerprint
 
 Certificate fingerprints are a standard method of authentication using `SASL EXTERNAL`. The `/CERTFP` command lets you manage your Certficiate Fingerprint list. Here's the syntax and a few examples.
 
@@ -73,7 +73,7 @@ Examples:
 /CERTFP list
 ```
 
-### Drop Account (Unregister)
+## Drop Account (Unregister)
 
 If you are not happy to be registered on a network, you can drop your account. This means unregister your account, or otherwise consider yourself deleted off their user database.
 
@@ -89,7 +89,7 @@ Example:
 /DROP 39847
 ```
 
-### Release a hold on your username/nickname
+## Release a hold on your username/nickname
 
 Sometimes if your login didn't work but you connected anyway, you'll be prompted for your password. This gives you a certain amount of time to `/LOGIN` before changing your username to a "guest" username. When this happens, there is a lock put on your account name to protect it from being used. If, for whatever reason, you didn't happen to make it in that time-frame, you'll have to login as usual with SASL and then you can use the `/RELEASE` command to release the hold on your account name. The syntax is as follows:
 
@@ -103,7 +103,7 @@ Example:
 /RELEASE Valware
 ```
 
-### Change your password
+## Change your password
 
 You can change your password using the `/SETPASSWORD` command. The syntax is like this:
 
@@ -111,11 +111,11 @@ You can change your password using the `/SETPASSWORD` command. The syntax is lik
 /SETPASSWORD FantasticPasswordThatNobodyWillEverGuess
 ```
 
-## Channel Management
+# Channel Management
 
 Below is a list of channel management related commands.
 
-### Channel Registration
+## Channel Registration
 
 `/CREGISTER` will let you register a channel, which sets mode the 'registered mode (`+r`)' on the channel and 'owner status (`+q`)' on you and the syntax is as follows:
 
@@ -129,7 +129,7 @@ Example:
 /CREGISTER #mychannel
 ```
 
-## Server Operator Commands
+# Server Operator Commands
 
 There a few commands which server operators/admins will be able to use. Each command requires an operclass privilege so you can tailor your IRCops permissions accordingly.
 
