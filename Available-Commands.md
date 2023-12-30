@@ -55,7 +55,7 @@ Examples:
 /AJOIN list
 ```
 
-## Certificate Fingerprint
+## Certificate Fingerprint Management
 
 Certificate fingerprints are a standard method of authentication using `SASL EXTERNAL`. The `/CERTFP` command lets you manage your Certficiate Fingerprint list. Here's the syntax and a few examples.
 
@@ -89,7 +89,7 @@ Example:
 /DROP 39847
 ```
 
-## Release a hold on your username/nickname
+## Release a Hold on Your Username/Nickname
 
 Sometimes if your login didn't work but you connected anyway, you'll be prompted for your password. This gives you a certain amount of time to `/LOGIN` before changing your username to a "guest" username. When this happens, there is a lock put on your account name to protect it from being used. If, for whatever reason, you didn't happen to make it in that time-frame, you'll have to login as usual with SASL and then you can use the `/RELEASE` command to release the hold on your account name. The syntax is as follows:
 
