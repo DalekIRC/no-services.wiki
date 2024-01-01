@@ -45,6 +45,7 @@ You can choose what the "Guest" nick should be, and how long users have by defau
 no-services {
 	guest-nick "Guest"; 
 	nick-enforcement-timeout 2m; // two minutes
+}
 
 ```
 
