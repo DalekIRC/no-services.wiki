@@ -24,7 +24,7 @@ This guide will walk you through the process of installing an UnrealIRCd module.
 
 ### Step 4: Configuration
 
-Please see the Configuration section of this wiki to configure your **no-services**.
+Please see the [Configuration section of this wiki](https://github.com/DalekIRC/no-services/wiki/Configuration) to configure your **no-services**.
 
 ### Step 5: Rehash UnrealIRCd
 
