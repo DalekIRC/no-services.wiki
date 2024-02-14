@@ -23,16 +23,16 @@ For logging in, you have two options.
 You may either:
 
 - use `SASL` as is standard in clients _(recommended)_. Most clients support SASL authentication and web-based IRC implementations use the "password" input field with SASL.
-- use `/LOGIN` to login to your current nick. The syntax is as follows:
+- use `/IDENTIFY` to login to your current nick. The syntax is as follows:
 
 ```
-/LOGIN <password>
+/IDENTIFY <account> <password>
 ```
 
 Example:
 
 ```
-/LOGIN FantasticPasswordWhichDefinitelyNobodyWillEverGuessLmao
+/IDENTIFY Bob FantasticPasswordWhichDefinitelyNobodyWillEverGuessLmao
 ```
 
 You can logout easily just by using the `/LOGOUT` command.
@@ -91,10 +91,10 @@ Example:
 
 ## Release a Hold on Your Username/Nickname
 
-Sometimes if your login didn't work but you connected anyway, you'll be prompted for your password. This gives you a certain amount of time to `/LOGIN` before changing your username to a "guest" username. When this happens, there is a lock put on your account name to protect it from being used. If, for whatever reason, you didn't happen to make it in that time-frame, you'll have to login as usual with SASL and then you can use the `/RELEASE` command to release the hold on your account name. The syntax is as follows:
+Sometimes if your login didn't work but you connected anyway, you'll be prompted for your password. This gives you a certain amount of time to `/IDENTIFY` before changing your username to a "guest" username. When this happens, there is a lock put on your account name to protect it from being used. If, for whatever reason, you didn't happen to make it in that time-frame, you'll have to login as usual with SASL and then you can use the `/RELEASE` command to release the hold on your account name. The syntax is as follows:
 
 ```
-/RELEASE <account name>
+/RELEASE <account>
 ```
 
 Example:
@@ -110,6 +110,38 @@ You can change your password using the `/SETPASSWORD` command. The syntax is lik
 ```
 /SETPASSWORD FantasticPasswordThatNobodyWillEverGuess
 ```
+
+## Automatic Language Translation
+
+Paired with usermode `+A`, you can use `/SETLANG` in order to choose a language to which you want your incoming private messages translated.
+
+```
+/SETLANG <language code>
+```
+
+Examples:
+
+### Use British English
+
+```
+/SETLANG en-gb
+```
+
+### Use Mandarin Chinese
+
+```
+/SETLANG zh
+```
+
+### Use Spanish
+
+```
+/SETLANG es
+```
+
+When getting private messages from someone else, you will also receive a second message with the translated text. The other user does not see their own translated message.
+
+To do: Make proper client-integratable IRCv3 style functionality using a CAP.
 
 # Channel Management
 
@@ -128,6 +160,8 @@ Example:
 ```
 /CREGISTER #mychannel
 ```
+
+#
 
 # Server Operator Commands
 
