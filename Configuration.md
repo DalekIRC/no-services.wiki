@@ -18,6 +18,8 @@ You can define your API endpoint and API key using the `api-url` and `api-key` o
 no-services {
 	api-url 'https://example.com/endpoint/v1/'; // you should use single quotes for this URL
 	api-key "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"; // Your API key
+
+	[...]
 }
 ```
 And with that, that's the mandatory configuration out of the way! The rest is all optional or has default values.
@@ -29,6 +31,7 @@ Inside your `no-services` block, you can create an `account-registration` sub-bl
 Here are the defaults which provide all the options available:
 ```
 no-services {
+	[...]
 	account-registration {
 		options {
 			before-connect; // Allow users to register before they're fully connected like SASL
@@ -43,11 +46,48 @@ no-services {
 You can choose what the "Guest" nick should be, and how long users have by default to identify before their nick is changed when attempting to use a registered account:
 ```
 no-services {
+	[...]
 	guest-nick "Guest"; 
 	nick-enforcement-timeout 2m; // two minutes
 }
 
 ```
+## Adding Your Own Services-Like Bots
+You can add your own IRC-Services-style bots and tie server commands to each bot. When using 'no-services'-specific commands, the response will come from the bot instead. For example if you tied the `AJOIN` command to a bot called `NickServ` and did `/msg NickServ ajoin add #support`, the response would come from NickServ. However if you just did `/AJOIN add #support`, the server would reply using Standard Replies.
+
+Here is an example for adding your own bots, tying commands to them and specifying their help outputs. This will be improved further in the future.
+```
+no-services {
+	[...]
+	bot {
+		NickServ {
+			register "Register an account";
+			ajoin "Manage your auto-join list";
+			setpassword "Set a new password for your account";
+			drop "Drop your account";
+			release "Release a hold on your account";
+			certfp "Manage your certificate fingerprint list";
+			logout "Log out of your account";
+			identify "Identify to an account using a password";
+		}
+		ChanServ {
+			cregister "Register a channel to your account";
+		}
+		OperServ {
+			salogout "Forcefully logout a user";
+			sadrop "Forcefully drop an account";
+		}
+		BotBot {
+		
+		}
+		TestServ { }
+	}
+	
+}
+
+```
+Note that these clients are 100% fake and so you cannot /kill them or /whois them like normal users or services.
+
 
 Well, that's it so far for `no-services`-specific configuration!
 
